@@ -134,6 +134,8 @@ foreach ($_FILES['files']['tmp_name'] as $idx => $tmp_name) {
 // Show results
 foreach ($results as $res) {
     $class = $res['status'] === 'success' ? 'success' : 'error';
-    echo "<div class='$class'>{$res['file']}: {$res['message']}</div>";
+    $safe_file = htmlspecialchars($res['file'], ENT_QUOTES, 'UTF-8');
+    $safe_message = htmlspecialchars($res['message'], ENT_QUOTES, 'UTF-8');
+    echo "<div class='$class'>{$safe_file}: {$safe_message}</div>";
 }
 ?>
